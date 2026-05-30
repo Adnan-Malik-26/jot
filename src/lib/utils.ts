@@ -125,8 +125,8 @@ export function sortApplications(
   direction: 'asc' | 'desc'
 ): Application[] {
   return [...apps].sort((a, b) => {
-    const aVal = (a as Record<string, string>)[field] ?? '';
-    const bVal = (b as Record<string, string>)[field] ?? '';
+    const aVal = (a as unknown as Record<string, string>)[field] ?? '';
+    const bVal = (b as unknown as Record<string, string>)[field] ?? '';
     const cmp = aVal.localeCompare(bVal);
     return direction === 'asc' ? cmp : -cmp;
   });
